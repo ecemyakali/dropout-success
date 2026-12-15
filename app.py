@@ -96,39 +96,59 @@ def apply_custom_theme() -> None:
             font-size: 0.95rem;
         }
 
-        /* Harmonized tab bar */
+        /* Centered, harmonized navigation tab strip */
         [data-baseweb="tab-list"] {
-            background-color: rgba(255, 255, 255, 0.82);
-            border: 1px solid #CBD5E1;
-            border-radius: 12px;
-            padding: 6px;
-            gap: 6px;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-            margin-bottom: 1rem;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            flex-wrap: wrap !important;
+            gap: 10px !important;
+            background-color: transparent !important;
+            border: none !important;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.45) !important;
+            padding: 0.35rem 0.5rem 0.8rem 0.5rem !important;
+            margin-bottom: 1.25rem !important;
+            box-shadow: none !important;
         }
         [data-baseweb="tab"] {
-            border-radius: 8px !important;
-            padding: 8px 14px !important;
-            color: #334155 !important;
+            background-color: rgba(255, 255, 255, 0.74) !important;
+            backdrop-filter: blur(6px);
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 10px !important;
+            padding: 0.55rem 1.05rem !important;
+            color: #0F172A !important;
             font-weight: 500 !important;
-            background-color: transparent !important;
-            transition: background-color 0.18s ease, color 0.18s ease;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+        }
+        [data-baseweb="tab"] p {
+            color: #0F172A !important;
+            font-weight: 500 !important;
         }
         [data-baseweb="tab"]:hover {
-            background-color: #E8EEF5 !important;
-            color: #0F2942 !important;
+            background-color: #EFF6FF !important;
+            border-color: #93C5FD !important;
+            color: #1E3A8A !important;
+            box-shadow: 0 2px 6px rgba(29, 78, 216, 0.10) !important;
+        }
+        [data-baseweb="tab"]:hover p {
+            color: #1E3A8A !important;
         }
         [data-baseweb="tab"][aria-selected="true"] {
-            background-color: #3B6998 !important;
-            color: #FFFFFF !important;
-            font-weight: 600 !important;
-            box-shadow: 0 2px 6px rgba(59, 105, 152, 0.28);
+            background-color: #EFF6FF !important;
+            border: 1.5px solid #1D4ED8 !important;
+            border-bottom: 3px solid #1D4ED8 !important;
+            color: #1D4ED8 !important;
+            font-weight: 700 !important;
+            box-shadow: 0 3px 10px rgba(29, 78, 216, 0.16) !important;
         }
         [data-baseweb="tab"][aria-selected="true"] p {
-            color: #FFFFFF !important;
+            color: #1D4ED8 !important;
+            font-weight: 700 !important;
         }
         [data-baseweb="tab-highlight"],
         [data-baseweb="tab-border"] {
+            display: none !important;
             background-color: transparent !important;
         }
 
