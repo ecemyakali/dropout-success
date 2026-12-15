@@ -1,6 +1,6 @@
 # Predict Students' Dropout and Academic Success
 
-- **Student Name:** Ece Yakali
+- **Student Name:** Ece Yakalı
 - **Student Number:** 0515230024
 - **Live Streamlit App:** https://students-dropout-ve-academic-success-fjbgpsymvxp6zwvavyar4q.streamlit.app/
 - **GitHub Repository:** https://github.com/ecemyakali/students-dropout-ve-academic-success
