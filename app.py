@@ -266,21 +266,29 @@ def apply_custom_theme() -> None:
             box-shadow: 0 4px 12px rgba(29, 78, 216, 0.30);
         }
 
-        /* High-contrast st.info / alert boxes */
+        /* High-contrast st.info / alert boxes (single clean container border, no overlapping layers) */
         [data-testid="stAlert"] {
-            border-radius: 10px !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
         }
         [data-testid="stAlertContainer"] {
             border-radius: 10px !important;
+            box-shadow: none !important;
         }
         /* Info callout (e.g., Tab 3 Data Leakage Prevention Policy) */
-        [data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]),
-        div[data-baseweb="notification"][kind="info"],
         [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) {
             background-color: #EFF6FF !important;
             border: 1px solid #BFDBFE !important;
-            border-left: 5px solid #2563EB !important;
+            border-left: 4px solid #2563EB !important;
+            border-radius: 10px !important;
+            box-shadow: none !important;
             color: #0F172A !important;
+        }
+        [data-testid="stAlertContentInfo"] {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
         }
         [data-testid="stAlertContentInfo"],
         [data-testid="stAlertContentInfo"] p,
