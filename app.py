@@ -20,7 +20,205 @@ st.set_page_config(
     layout="wide",
 )
 
-sns.set_theme(style="whitegrid", palette="Set2")
+sns.set_theme(
+    style="whitegrid",
+    rc={
+        "figure.facecolor": "#FFFFFF",
+        "axes.facecolor": "#F8FAFC",
+        "axes.edgecolor": "#CBD5E1",
+        "axes.linewidth": 0.9,
+        "axes.labelcolor": "#1E293B",
+        "axes.titlecolor": "#0F172A",
+        "axes.titleweight": "bold",
+        "axes.titlesize": 11.5,
+        "axes.labelsize": 9.8,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "xtick.color": "#334155",
+        "ytick.color": "#334155",
+        "text.color": "#0F172A",
+        "grid.color": "#E2E8F0",
+        "grid.linestyle": "--",
+        "grid.linewidth": 0.7,
+        "legend.frameon": True,
+        "legend.facecolor": "#FFFFFF",
+        "legend.edgecolor": "#CBD5E1",
+    },
+)
+
+
+def apply_custom_theme() -> None:
+    """Apply a minimalist icy slate-blue to steel-blue theme with high-contrast surfaces."""
+    st.markdown(
+        """
+        <style>
+        /* Page background: soft icy slate-blue to deeper steel-blue vertical gradient */
+        [data-testid="stAppViewContainer"] {
+            background: linear-gradient(
+                180deg,
+                #E8EEF5 0%,
+                #C9D8E8 38%,
+                #9BB4CE 72%,
+                #3B6998 100%
+            );
+            background-attachment: fixed;
+            color: #0F172A;
+        }
+
+        /* Seamless top header bar */
+        [data-testid="stHeader"] {
+            background: rgba(232, 238, 245, 0.75);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Main block spacing */
+        .block-container {
+            padding-top: 2.2rem;
+            padding-bottom: 3rem;
+            max-width: 1260px;
+        }
+
+        /* Typography hierarchy */
+        h1 {
+            color: #0F2942 !important;
+            font-weight: 700 !important;
+            letter-spacing: -0.02em;
+        }
+        h2, h3, h4 {
+            color: #163A5F !important;
+            font-weight: 600 !important;
+        }
+        p, li, label, .stMarkdown {
+            color: #1E293B;
+        }
+        [data-testid="stCaptionContainer"] p {
+            color: #334155 !important;
+            font-size: 0.95rem;
+        }
+
+        /* Harmonized tab bar */
+        [data-baseweb="tab-list"] {
+            background-color: rgba(255, 255, 255, 0.82);
+            border: 1px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 6px;
+            gap: 6px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+            margin-bottom: 1rem;
+        }
+        [data-baseweb="tab"] {
+            border-radius: 8px !important;
+            padding: 8px 14px !important;
+            color: #334155 !important;
+            font-weight: 500 !important;
+            background-color: transparent !important;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+        [data-baseweb="tab"]:hover {
+            background-color: #E8EEF5 !important;
+            color: #0F2942 !important;
+        }
+        [data-baseweb="tab"][aria-selected="true"] {
+            background-color: #3B6998 !important;
+            color: #FFFFFF !important;
+            font-weight: 600 !important;
+            box-shadow: 0 2px 6px rgba(59, 105, 152, 0.28);
+        }
+        [data-baseweb="tab"][aria-selected="true"] p {
+            color: #FFFFFF !important;
+        }
+        [data-baseweb="tab-highlight"],
+        [data-baseweb="tab-border"] {
+            background-color: transparent !important;
+        }
+
+        /* Crisp light content surface for every tab panel (protects readability over bottom gradient) */
+        [data-baseweb="tab-panel"] {
+            background-color: rgba(248, 250, 252, 0.97);
+            border: 1px solid #CBD5E1;
+            border-radius: 14px;
+            padding: 1.75rem 2rem;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10);
+        }
+
+        /* Metric cards */
+        [data-testid="stMetric"] {
+            background-color: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-left: 4px solid #3B6998;
+            border-radius: 10px;
+            padding: 0.9rem 1.1rem;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+        [data-testid="stMetricLabel"] p {
+            color: #475569 !important;
+            font-weight: 500;
+            font-size: 0.86rem;
+        }
+        [data-testid="stMetricValue"] {
+            color: #0F172A !important;
+            font-weight: 700;
+        }
+
+        /* Clean light cards for DataFrames, Charts, Forms & Expanders */
+        [data-testid="stDataFrame"] {
+            background-color: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            padding: 4px;
+            overflow: hidden;
+        }
+        [data-testid="stPyplot"] {
+            background-color: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            padding: 0.65rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        [data-testid="stExpander"] {
+            background-color: #FFFFFF;
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 10px !important;
+        }
+        [data-testid="stForm"] {
+            background-color: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+        }
+
+        /* Primary buttons harmonized with steel-blue accent */
+        .stButton > button[kind="primary"],
+        .stFormSubmitButton > button {
+            background-color: #3B6998 !important;
+            color: #FFFFFF !important;
+            border: 1px solid #2E567E !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            padding: 0.5rem 1.25rem !important;
+            transition: background-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .stButton > button[kind="primary"]:hover,
+        .stFormSubmitButton > button:hover {
+            background-color: #2C537A !important;
+            box-shadow: 0 4px 10px rgba(44, 83, 122, 0.28);
+        }
+
+        /* Subtle dividers and alert polish */
+        hr {
+            border-color: #CBD5E1 !important;
+            opacity: 0.7;
+        }
+        [data-testid="stAlert"] {
+            border-radius: 10px !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+apply_custom_theme()
 
 UCI_URL = (
     "https://archive.ics.uci.edu/dataset/697/"
@@ -76,7 +274,7 @@ NUMERIC_COLS = [
 ]
 
 CLASS_ORDER = ["Dropout", "Enrolled", "Graduate"]
-CLASS_PALETTE = {"Dropout": "#d9534f", "Enrolled": "#f0ad4e", "Graduate": "#5cb85c"}
+CLASS_PALETTE = {"Dropout": "#C84B4B", "Enrolled": "#D99126", "Graduate": "#2F855A"}
 
 
 # ---------------------------------------------------------------------------
@@ -759,12 +957,16 @@ with tab4:
     with fi_left:
         plot_df = importance_df.head(top_n)
         fig, ax = plt.subplots(figsize=(8, max(4.5, top_n * 0.32)))
+        steel_palette = sns.blend_palette(
+            ["#2C537A", "#3B6998", "#7FA1C3", "#B9CDE0"],
+            n_colors=len(plot_df),
+        )
         sns.barplot(
             data=plot_df,
             x="Importance",
             y="Feature",
             hue="Feature",
-            palette="viridis",
+            palette=steel_palette,
             legend=False,
             ax=ax,
         )
