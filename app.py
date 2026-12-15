@@ -162,11 +162,18 @@ def apply_custom_theme() -> None:
 
         /* Clean light cards for DataFrames, Charts, Forms & Expanders */
         [data-testid="stDataFrame"] {
-            background-color: #FFFFFF;
-            border: 1px solid #CBD5E1;
-            border-radius: 10px;
+            background-color: #FFFFFF !important;
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 10px !important;
             padding: 4px;
             overflow: hidden;
+        }
+        [data-testid="stTable"] table,
+        [data-testid="stTable"] th,
+        [data-testid="stTable"] td {
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+            border-color: #CBD5E1 !important;
         }
         [data-testid="stPyplot"] {
             background-color: #FFFFFF;
@@ -176,41 +183,129 @@ def apply_custom_theme() -> None:
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         }
         [data-testid="stExpander"] {
-            background-color: #FFFFFF;
+            background-color: #FFFFFF !important;
             border: 1px solid #CBD5E1 !important;
             border-radius: 10px !important;
         }
+        [data-testid="stExpander"] summary,
+        [data-testid="stExpander"] summary p,
+        [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+        }
         [data-testid="stForm"] {
-            background-color: #FFFFFF;
-            border: 1px solid #CBD5E1;
-            border-radius: 12px;
+            background-color: #FFFFFF !important;
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 12px !important;
             padding: 1.25rem 1.5rem;
         }
 
-        /* Primary buttons harmonized with steel-blue accent */
-        .stButton > button[kind="primary"],
-        .stFormSubmitButton > button {
-            background-color: #3B6998 !important;
-            color: #FFFFFF !important;
-            border: 1px solid #2E567E !important;
-            border-radius: 8px !important;
-            font-weight: 600 !important;
-            padding: 0.5rem 1.25rem !important;
-            transition: background-color 0.18s ease, box-shadow 0.18s ease;
+        /* Crisp light surfaces for all form inputs (number_input, selectbox, text_input, dropdowns) */
+        [data-testid="stNumberInput"] input,
+        [data-testid="stTextInput"] input,
+        [data-baseweb="input"] > div,
+        [data-baseweb="base-input"],
+        [data-baseweb="select"] > div {
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+            border-color: #CBD5E1 !important;
+            -webkit-text-fill-color: #0F172A !important;
         }
-        .stButton > button[kind="primary"]:hover,
-        .stFormSubmitButton > button:hover {
-            background-color: #2C537A !important;
-            box-shadow: 0 4px 10px rgba(44, 83, 122, 0.28);
+        [data-testid="stNumberInput"] button {
+            background-color: #F8FAFC !important;
+            color: #0F172A !important;
+            border-color: #CBD5E1 !important;
+        }
+        [data-testid="stNumberInput"] button:hover {
+            background-color: #E8EEF5 !important;
+        }
+        [data-baseweb="select"] span,
+        [data-baseweb="select"] div,
+        [data-baseweb="select"] svg {
+            color: #0F172A !important;
+            fill: #0F172A !important;
+        }
+        [data-baseweb="popover"] ul,
+        [data-baseweb="popover"] li,
+        [data-baseweb="menu"] {
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+        }
+        [data-baseweb="popover"] li:hover {
+            background-color: #EFF6FF !important;
+            color: #0F172A !important;
+        }
+        [data-testid="stWidgetLabel"] p,
+        [data-testid="stWidgetLabel"] label {
+            color: #0F172A !important;
+            font-weight: 500 !important;
         }
 
-        /* Subtle dividers and alert polish */
+        /* Primary buttons harmonized with steel-blue accent (#1D4ED8) */
+        .stButton > button[kind="primary"],
+        .stFormSubmitButton > button,
+        [data-testid="stFormSubmitButton"] > button {
+            background-color: #1D4ED8 !important;
+            color: #FFFFFF !important;
+            border: 1px solid #1E40AF !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            padding: 0.55rem 1.35rem !important;
+            transition: background-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .stButton > button[kind="primary"] p,
+        .stFormSubmitButton > button p,
+        [data-testid="stFormSubmitButton"] > button p,
+        [data-testid="stFormSubmitButton"] > button span {
+            color: #FFFFFF !important;
+        }
+        .stButton > button[kind="primary"]:hover,
+        .stFormSubmitButton > button:hover,
+        [data-testid="stFormSubmitButton"] > button:hover {
+            background-color: #1E40AF !important;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.30);
+        }
+
+        /* High-contrast st.info / alert boxes */
+        [data-testid="stAlert"] {
+            border-radius: 10px !important;
+        }
+        [data-testid="stAlertContainer"] {
+            border-radius: 10px !important;
+        }
+        /* Info callout (e.g., Tab 3 Data Leakage Prevention Policy) */
+        [data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]),
+        div[data-baseweb="notification"][kind="info"],
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) {
+            background-color: #EFF6FF !important;
+            border: 1px solid #BFDBFE !important;
+            border-left: 5px solid #2563EB !important;
+            color: #0F172A !important;
+        }
+        [data-testid="stAlertContentInfo"],
+        [data-testid="stAlertContentInfo"] p,
+        [data-testid="stAlertContentInfo"] strong,
+        [data-testid="stAlertContentInfo"] span,
+        [data-testid="stAlertContentInfo"] li {
+            color: #0F172A !important;
+        }
+        [data-testid="stAlertContentInfo"] code {
+            background-color: #DBEAFE !important;
+            color: #1E3A8A !important;
+            padding: 0.1rem 0.3rem;
+            border-radius: 4px;
+        }
+        /* Ensure success / warning / error feedback alerts also stay high-contrast */
+        [data-testid="stAlertContentSuccess"] *,
+        [data-testid="stAlertContentWarning"] *,
+        [data-testid="stAlertContentError"] * {
+            color: #0F172A !important;
+        }
+
+        /* Subtle dividers */
         hr {
             border-color: #CBD5E1 !important;
             opacity: 0.7;
-        }
-        [data-testid="stAlert"] {
-            border-radius: 10px !important;
         }
         </style>
         """,
