@@ -18,6 +18,7 @@ st.set_page_config(
     page_title="Predict Students' Dropout and Academic Success",
     page_icon="🎓",
     layout="wide",
+    initial_sidebar_state="expanded",
 )
 
 sns.set_theme(
@@ -330,6 +331,52 @@ def apply_custom_theme() -> None:
             color: #0F172A !important;
         }
 
+        /* Clean, high-contrast left sidebar matching the icy slate-blue theme */
+        [data-testid="stSidebar"] {
+            background: linear-gradient(180deg, #F8FAFC 0%, #EDF3F9 100%) !important;
+            border-right: 1px solid #CBD5E1 !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] li,
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] span {
+            color: #1E293B !important;
+        }
+        [data-testid="stSidebar"] h1,
+        [data-testid="stSidebar"] h2,
+        [data-testid="stSidebar"] h3,
+        [data-testid="stSidebar"] h4 {
+            color: #0F2942 !important;
+        }
+        [data-testid="stSidebar"] a {
+            color: #1D4ED8 !important;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        [data-testid="stSidebar"] a:hover {
+            text-decoration: underline;
+        }
+        [data-testid="stSidebar"] [data-testid="stMetric"] {
+            background-color: #FFFFFF !important;
+            border: 1px solid #CBD5E1 !important;
+            border-left: 4px solid #1D4ED8 !important;
+            padding: 0.65rem 0.85rem !important;
+        }
+        .sidebar-card {
+            background-color: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-left: 4px solid #3B6998;
+            border-radius: 10px;
+            padding: 0.75rem 0.9rem;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+            color: #0F172A;
+            font-size: 0.88rem;
+            line-height: 1.45;
+        }
+        .sidebar-card strong {
+            color: #0F2942;
+        }
+
         /* Subtle dividers */
         hr {
             border-color: #CBD5E1 !important;
@@ -346,6 +393,10 @@ apply_custom_theme()
 UCI_URL = (
     "https://archive.ics.uci.edu/dataset/697/"
     "predict+students+dropout+and+academic+success"
+)
+GITHUB_URL = "https://github.com/ecemyakali/students-dropout-ve-academic-success"
+LIVE_APP_URL = (
+    "https://students-dropout-ve-academic-success-fjbgpsymvxp6zwvavyar4q.streamlit.app/"
 )
 TARGET_COL = "Target"
 RANDOM_STATE = 42
@@ -531,6 +582,62 @@ y_pred = model_pipeline.predict(X_test)
 test_accuracy = float(accuracy_score(y_test, y_pred))
 test_error_rate = 1.0 - test_accuracy
 importance_df = compute_training_feature_importance(X_train, y_train)
+
+# ---------------------------------------------------------------------------
+# Sidebar — Project Context & Quick Navigation Guide
+# ---------------------------------------------------------------------------
+with st.sidebar:
+    st.markdown("### 🎓 Student Dropout & Success")
+    st.caption("Programming for Data Science")
+
+    st.markdown(
+        """
+        <div class="sidebar-card">
+            <strong>Student:</strong> Ece Yakalı<br>
+            <strong>Student No:</strong> 0515230024
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        f"""
+        <div class="sidebar-card">
+            <strong>Dataset:</strong> <a href="{UCI_URL}" target="_blank">UCI ID 697</a><br>
+            4,424 rows · 37 cols · 3 classes<br>
+            <span style="color:#475569; font-size:0.82rem;">Dropout · Enrolled · Graduate</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("#### Model Reliability")
+    sb_col1, sb_col2 = st.columns(2)
+    sb_col1.metric("Accuracy", f"{test_accuracy:.2%}")
+    sb_col2.metric("Error Rate", f"{test_error_rate:.2%}")
+
+    st.divider()
+
+    st.markdown("#### Tab Guide")
+    st.markdown(
+        """
+        1. **Data Overview** — Context, schema & target balance
+        2. **Data Visualization** — Box plot, histogram & scatter
+        3. **Data Pre-processing** — Encoding, heatmap & scale check
+        4. **Feature Importance** — Train-only RF ranking & CV check
+        5. **Classification Model** — 80/20 pipeline, metrics & CM
+        6. **Make a Prediction** — Interactive student outcome form
+        """
+    )
+
+    st.divider()
+
+    st.markdown("#### Links")
+    st.markdown(
+        f"- [GitHub Repository]({GITHUB_URL})\n"
+        f"- [Live Streamlit App]({LIVE_APP_URL})\n"
+        f"- [UCI Dataset (ID 697)]({UCI_URL})"
+    )
 
 # ---------------------------------------------------------------------------
 # Header & Tabs
