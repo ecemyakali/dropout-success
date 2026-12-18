@@ -638,7 +638,7 @@ test_error_rate = 1.0 - test_accuracy
 importance_df = compute_training_feature_importance(X_train, y_train)
 
 # ---------------------------------------------------------------------------
-# Sidebar — Stacked Model Metrics Panel & Project Context
+# Sidebar — Stacked Model Metrics Panel
 # ---------------------------------------------------------------------------
 with st.sidebar:
     st.markdown(
@@ -658,36 +658,6 @@ with st.sidebar:
         </div>
         """,
         unsafe_allow_html=True,
-    )
-
-    st.divider()
-
-    st.markdown(
-        f"""
-        <div class="sidebar-card">
-            <strong>🎓 Student Dropout &amp; Success</strong><br>
-            <span style="color:#475569; font-size:0.81rem;">Programming for Data Science</span><br>
-            <strong>Student:</strong> Ece Yakalı (0515230024)<br>
-            <strong>Dataset:</strong> <a href="{UCI_URL}" target="_blank">UCI ID 697</a> · 4,424 rows · 37 cols · 3 classes
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    with st.expander("Tab Guide (1–6)", expanded=False):
-        st.markdown(
-            """
-            1. **Data Overview** — Context, schema & target balance
-            2. **Data Visualization** — Box plot, histogram & scatter
-            3. **Data Pre-processing** — Encoding, heatmap & scale check
-            4. **Feature Importance** — Train-only RF ranking & CV check
-            5. **Classification Model** — 80/20 pipeline, metrics & CM
-            6. **Make a Prediction** — Interactive student outcome form
-            """
-        )
-
-    st.markdown(
-        f"**Links:** [GitHub Repo]({GITHUB_URL}) · [Live App]({LIVE_APP_URL})"
     )
 
 # ---------------------------------------------------------------------------
