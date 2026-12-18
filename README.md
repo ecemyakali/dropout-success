@@ -2,8 +2,8 @@
 
 - **Student Name:** Ece Yakalı
 - **Student Number:** 0515230024
-- **Live Streamlit App:** https://students-dropout-ve-academic-success-fjbgpsymvxp6zwvavyar4q.streamlit.app/
-- **GitHub Repository:** https://github.com/ecemyakali/students-dropout-ve-academic-success
+- **Live Streamlit App:** https://dropout-success.streamlit.app/
+- **GitHub Repository:** https://github.com/ecemyakali/dropout-success
 
 ---
 
@@ -40,8 +40,8 @@ Each row represents an individual undergraduate student enrolled in a higher edu
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/ecemyakali/students-dropout-ve-academic-success.git
-   cd students-dropout-ve-academic-success
+   git clone https://github.com/ecemyakali/dropout-success.git
+   cd dropout-success
    ```
 
 2. **Create and activate a virtual environment (recommended):**
