@@ -18,7 +18,6 @@ st.set_page_config(
     page_title="Predict Students' Dropout and Academic Success",
     page_icon="🎓",
     layout="wide",
-    initial_sidebar_state="expanded",
 )
 
 sns.set_theme(
@@ -331,106 +330,6 @@ def apply_custom_theme() -> None:
             color: #0F172A !important;
         }
 
-        /* Clean, high-contrast left sidebar matching the icy slate-blue theme */
-        [data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #F8FAFC 0%, #EDF3F9 100%) !important;
-            border-right: 1px solid #CBD5E1 !important;
-        }
-        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] li,
-        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] span {
-            color: #1E293B !important;
-        }
-        [data-testid="stSidebar"] h1,
-        [data-testid="stSidebar"] h2,
-        [data-testid="stSidebar"] h3,
-        [data-testid="stSidebar"] h4 {
-            color: #0F2942 !important;
-        }
-        [data-testid="stSidebar"] a {
-            color: #1D4ED8 !important;
-            font-weight: 500;
-            text-decoration: none;
-        }
-        [data-testid="stSidebar"] a:hover {
-            text-decoration: underline;
-        }
-        [data-testid="stSidebar"] [data-testid="stMetric"] {
-            background-color: #FFFFFF !important;
-            border: 1px solid #CBD5E1 !important;
-            border-left: 4px solid #1D4ED8 !important;
-            padding: 0.65rem 0.85rem !important;
-        }
-        .sidebar-badge {
-            display: inline-block;
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: #2C5682;
-            background-color: rgba(255, 255, 255, 0.8);
-            border: 1px dashed #9BB4CE;
-            border-radius: 999px;
-            padding: 0.25rem 0.72rem;
-            margin-bottom: 0.55rem;
-        }
-        .sidebar-section-title {
-            font-size: 1.12rem;
-            font-weight: 700;
-            color: #0F2942;
-            margin: 0 0 0.85rem 0;
-            line-height: 1.3;
-        }
-        .sidebar-metric-card {
-            background-color: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 18px;
-            padding: 1rem 1.2rem;
-            margin-bottom: 0.8rem;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-        }
-        .sidebar-metric-label {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.09em;
-            text-transform: uppercase;
-            color: #64748B;
-            margin-bottom: 0.2rem;
-        }
-        .sidebar-metric-value {
-            font-size: 1.9rem;
-            font-weight: 700;
-            color: #0F172A;
-            line-height: 1.15;
-            white-space: nowrap;
-        }
-        .sidebar-note-card {
-            background-color: #EFF6FF;
-            border: 1px solid #BFDBFE;
-            border-radius: 14px;
-            padding: 0.8rem 1rem;
-            margin-top: 0.2rem;
-            margin-bottom: 0.75rem;
-            color: #1E3A8A;
-            font-size: 0.82rem;
-            line-height: 1.45;
-        }
-        .sidebar-card {
-            background-color: #FFFFFF;
-            border: 1px solid #CBD5E1;
-            border-left: 4px solid #3B6998;
-            border-radius: 12px;
-            padding: 0.75rem 0.9rem;
-            margin-bottom: 0.7rem;
-            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-            color: #0F172A;
-            font-size: 0.86rem;
-            line-height: 1.45;
-        }
-        .sidebar-card strong {
-            color: #0F2942;
-        }
-
         /* Subtle dividers */
         hr {
             border-color: #CBD5E1 !important;
@@ -447,10 +346,6 @@ apply_custom_theme()
 UCI_URL = (
     "https://archive.ics.uci.edu/dataset/697/"
     "predict+students+dropout+and+academic+success"
-)
-GITHUB_URL = "https://github.com/ecemyakali/students-dropout-ve-academic-success"
-LIVE_APP_URL = (
-    "https://students-dropout-ve-academic-success-fjbgpsymvxp6zwvavyar4q.streamlit.app/"
 )
 TARGET_COL = "Target"
 RANDOM_STATE = 42
@@ -636,29 +531,6 @@ y_pred = model_pipeline.predict(X_test)
 test_accuracy = float(accuracy_score(y_test, y_pred))
 test_error_rate = 1.0 - test_accuracy
 importance_df = compute_training_feature_importance(X_train, y_train)
-
-# ---------------------------------------------------------------------------
-# Sidebar — Stacked Model Metrics Panel
-# ---------------------------------------------------------------------------
-with st.sidebar:
-    st.markdown(
-        f"""
-        <div class="sidebar-badge">LIVE MODEL METRICS</div>
-        <div class="sidebar-section-title">Model Performance (Test Set)</div>
-        <div class="sidebar-metric-card">
-            <div class="sidebar-metric-label">ACCURACY</div>
-            <div class="sidebar-metric-value">{test_accuracy:.2%}</div>
-        </div>
-        <div class="sidebar-metric-card">
-            <div class="sidebar-metric-label">ERROR RATE</div>
-            <div class="sidebar-metric-value">{test_error_rate:.2%}</div>
-        </div>
-        <div class="sidebar-note-card">
-            Random Forest Classifier evaluated on the 20% stratified test split.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
 
 # ---------------------------------------------------------------------------
 # Header & Tabs
