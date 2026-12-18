@@ -361,16 +361,70 @@ def apply_custom_theme() -> None:
             border-left: 4px solid #1D4ED8 !important;
             padding: 0.65rem 0.85rem !important;
         }
+        .sidebar-badge {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #2C5682;
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px dashed #9BB4CE;
+            border-radius: 999px;
+            padding: 0.25rem 0.72rem;
+            margin-bottom: 0.55rem;
+        }
+        .sidebar-section-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #0F2942;
+            margin: 0 0 0.85rem 0;
+            line-height: 1.3;
+        }
+        .sidebar-metric-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 18px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.8rem;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+        .sidebar-metric-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: #64748B;
+            margin-bottom: 0.2rem;
+        }
+        .sidebar-metric-value {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0F172A;
+            line-height: 1.15;
+            white-space: nowrap;
+        }
+        .sidebar-note-card {
+            background-color: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-radius: 14px;
+            padding: 0.8rem 1rem;
+            margin-top: 0.2rem;
+            margin-bottom: 0.75rem;
+            color: #1E3A8A;
+            font-size: 0.82rem;
+            line-height: 1.45;
+        }
         .sidebar-card {
             background-color: #FFFFFF;
             border: 1px solid #CBD5E1;
             border-left: 4px solid #3B6998;
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 0.75rem 0.9rem;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.7rem;
             box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
             color: #0F172A;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             line-height: 1.45;
         }
         .sidebar-card strong {
@@ -584,59 +638,56 @@ test_error_rate = 1.0 - test_accuracy
 importance_df = compute_training_feature_importance(X_train, y_train)
 
 # ---------------------------------------------------------------------------
-# Sidebar — Project Context & Quick Navigation Guide
+# Sidebar — Stacked Model Metrics Panel & Project Context
 # ---------------------------------------------------------------------------
 with st.sidebar:
-    st.markdown("### 🎓 Student Dropout & Success")
-    st.caption("Programming for Data Science")
-
     st.markdown(
-        """
-        <div class="sidebar-card">
-            <strong>Student:</strong> Ece Yakalı<br>
-            <strong>Student No:</strong> 0515230024
+        f"""
+        <div class="sidebar-badge">LIVE MODEL METRICS</div>
+        <div class="sidebar-section-title">Model Performance (Test Set)</div>
+        <div class="sidebar-metric-card">
+            <div class="sidebar-metric-label">ACCURACY</div>
+            <div class="sidebar-metric-value">{test_accuracy:.2%}</div>
+        </div>
+        <div class="sidebar-metric-card">
+            <div class="sidebar-metric-label">ERROR RATE</div>
+            <div class="sidebar-metric-value">{test_error_rate:.2%}</div>
+        </div>
+        <div class="sidebar-note-card">
+            Random Forest Classifier evaluated on the 20% stratified test split.
         </div>
         """,
         unsafe_allow_html=True,
     )
+
+    st.divider()
 
     st.markdown(
         f"""
         <div class="sidebar-card">
-            <strong>Dataset:</strong> <a href="{UCI_URL}" target="_blank">UCI ID 697</a><br>
-            4,424 rows · 37 cols · 3 classes<br>
-            <span style="color:#475569; font-size:0.82rem;">Dropout · Enrolled · Graduate</span>
+            <strong>🎓 Student Dropout &amp; Success</strong><br>
+            <span style="color:#475569; font-size:0.81rem;">Programming for Data Science</span><br>
+            <strong>Student:</strong> Ece Yakalı (0515230024)<br>
+            <strong>Dataset:</strong> <a href="{UCI_URL}" target="_blank">UCI ID 697</a> · 4,424 rows · 37 cols · 3 classes
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    st.markdown("#### Model Reliability")
-    sb_col1, sb_col2 = st.columns(2)
-    sb_col1.metric("Accuracy", f"{test_accuracy:.2%}")
-    sb_col2.metric("Error Rate", f"{test_error_rate:.2%}")
+    with st.expander("Tab Guide (1–6)", expanded=False):
+        st.markdown(
+            """
+            1. **Data Overview** — Context, schema & target balance
+            2. **Data Visualization** — Box plot, histogram & scatter
+            3. **Data Pre-processing** — Encoding, heatmap & scale check
+            4. **Feature Importance** — Train-only RF ranking & CV check
+            5. **Classification Model** — 80/20 pipeline, metrics & CM
+            6. **Make a Prediction** — Interactive student outcome form
+            """
+        )
 
-    st.divider()
-
-    st.markdown("#### Tab Guide")
     st.markdown(
-        """
-        1. **Data Overview** — Context, schema & target balance
-        2. **Data Visualization** — Box plot, histogram & scatter
-        3. **Data Pre-processing** — Encoding, heatmap & scale check
-        4. **Feature Importance** — Train-only RF ranking & CV check
-        5. **Classification Model** — 80/20 pipeline, metrics & CM
-        6. **Make a Prediction** — Interactive student outcome form
-        """
-    )
-
-    st.divider()
-
-    st.markdown("#### Links")
-    st.markdown(
-        f"- [GitHub Repository]({GITHUB_URL})\n"
-        f"- [Live Streamlit App]({LIVE_APP_URL})\n"
-        f"- [UCI Dataset (ID 697)]({UCI_URL})"
+        f"**Links:** [GitHub Repo]({GITHUB_URL}) · [Live App]({LIVE_APP_URL})"
     )
 
 # ---------------------------------------------------------------------------
